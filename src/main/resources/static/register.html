@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register - Fitness Tracker</title>
+</head>
+<body>
+    <h1>Register</h1>
+    <form th:action="@{/register}" method="post">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required /> <br /><br />
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required /> <br /><br />
+
+        <input type="submit" value="Register" />
+    </form>
+
+    <p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+    <div>
+        <h3>Already have an account? <a th:href="@{/}">Login</a></h3>
+    </div>
+</body>
+</html>

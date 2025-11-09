@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Workout Tracker</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/cosmo/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+    <h1 class="text-center text-dark">🏋️ Workout Tracker</h1>
+    <hr>
+
+    <form th:action="@{/saveWorkout}" th:object="${workout}" method="post" class="col-md-6 mx-auto">
+        <div class="form-group">
+            <label>Workout Type</label>
+            <input type="text" th:field="*{type}" class="form-control" placeholder="Running, Gym, Yoga" required />
+        </div>
+
+        <div class="form-group">
+            <label>Duration (minutes)</label>
+            <input type="number" th:field="*{duration}" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-dark btn-block">Save</button>
+    </form>
+
+    <hr>
+
+    <table class="table table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Date</th>
+                <th>Workout</th>
+                <th>Duration</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="w : ${workouts}">
+                <td th:text="${w.date}"></td>
+                <td th:text="${w.type}"></td>
+                <td th:text="${w.duration} + ' min'"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
